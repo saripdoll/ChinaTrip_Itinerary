@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Our China Journey 2027</title>
+<style>
+:root{--navy:#1e1548;--ice:#f6f4ff;--blue:#6c4cf1;--warm:#ff8a7a;--white:#fff;--ink:#182433}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--ice);color:var(--ink);line-height:1.55}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.25;margin:.2em 0 .5em}
+header{background:linear-gradient(160deg,#1e1548,#6c4cf1 70%,#5ee0d0);color:#fff;text-align:center;padding:72px 16px 56px}
+header h1{font-size:clamp(2rem,8vw,3.6rem)}
+nav{position:sticky;top:0;z-index:5;background:var(--navy);display:flex;gap:4px;overflow-x:auto;padding:8px}
+nav a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:20px;white-space:nowrap}
+nav a:hover,nav a:focus-visible{background:var(--warm);color:var(--navy)}
+main{max-width:900px;margin:auto;padding:0 16px}
+section{padding-top:28px}
+.card{background:var(--white);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 4px 16px #1e154814}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.grid .card{margin:0}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;border-radius:12px;padding:2px 10px;background:#fdecc8;color:#6b4300}
+.tag.gap{background:#fbdada;color:#8b1414}
+details summary{cursor:pointer;font-weight:700}
+.row{display:grid;grid-template-columns:130px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid #e3ebf3}
+.row b{color:var(--blue)}
+.note{border-left:4px solid var(--warm);padding-left:10px}
+.route{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.route span{background:var(--navy);color:#fff;border-radius:20px;padding:6px 12px}
+.photo{height:140px;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(135deg,#5ee0d0,#6c4cf1);color:#fff;padding:8px}
+label{display:flex;gap:10px;padding:8px 0;cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;flex:none}
+button{padding:8px 14px;border-radius:20px;border:1px solid var(--blue);background:#fff;cursor:pointer}
+footer{text-align:center;background:var(--navy);color:#fff;padding:28px 16px;margin-top:32px}
+@media(max-width:520px){.row{grid-template-columns:1fr;gap:0}}
+header{min-height:78vh;display:flex;flex-direction:column;justify-content:center;align-items:center;background-size:cover;background-position:center}
+header h1{letter-spacing:.04em;text-shadow:0 3px 20px #0008}
+header p{margin:.4em 0;font-size:1.15rem;text-shadow:0 2px 8px #000a}
+nav{justify-content:safe center;box-shadow:0 4px 18px #0004}
+section h2{font-size:1.9rem;color:var(--navy)}
+section h2::after{content:"";display:block;width:56px;height:3px;background:var(--warm);margin-top:6px}
+.card{border:1px solid #d7e6f2;transition:transform .2s,box-shadow .2s}
+.grid .card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #1e154826}
+details summary{font-family:Georgia,serif;font-size:1.1rem;color:var(--navy)}
+details[open] summary{margin-bottom:8px}
+#gallery .grid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+figure{margin:0;position:relative;height:230px;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,#5ee0d0,#6c4cf1);box-shadow:0 8px 22px #1e154833}
+figure img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+figure:hover img{transform:scale(1.07)}
+figcaption{position:absolute;inset:auto 0 0 0;padding:28px 14px 10px;background:linear-gradient(transparent,#1e1548ee);color:#fff;font-weight:700}
+figcaption a{display:block;color:#cfe4f5;font-size:.75rem;font-weight:400}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== modern look and animation ===== */
+body,h1,h2,h3,details summary{font-family:Poppins,system-ui,sans-serif}
+body{background:linear-gradient(180deg,#f6f4ff,#effcfa) fixed}
+header{position:relative;overflow:hidden;background:var(--navy)!important}
+#bg{position:absolute;inset:0;background-size:cover;background-position:center;animation:zoom 18s ease-in-out infinite alternate}
+header>*:not(#bg):not(.flake){position:relative;animation:rise 1s both}
+header h1{animation-delay:.15s!important;font-weight:800}
+header p{animation-delay:.4s!important}
+.flake{position:absolute;top:-20px;color:#fff;pointer-events:none;animation:fall linear infinite}
+nav{background:#1e1548e6;backdrop-filter:blur(10px)}
+section h2::after{background:linear-gradient(90deg,#6c4cf1,#ff8a7a,#2ec4b6);width:90px;height:4px;border-radius:4px}
+.card{border-radius:22px;border-color:#e4dfff}
+.card:hover{box-shadow:0 12px 30px #6c4cf133}
+.route span{background:linear-gradient(120deg,#6c4cf1,#8f5cf7);animation:float 3s ease-in-out infinite}
+.route span:nth-child(even){animation-delay:1.5s}
+details[open]>:not(summary){animation:rise .5s both}
+.reveal{opacity:0;translate:0 36px;transition:opacity .7s,translate .7s,transform .2s,box-shadow .2s}
+.reveal.show{opacity:1;translate:0 0}
+@keyframes zoom{to{transform:scale(1.15)}}
+@keyframes rise{from{opacity:0;translate:0 30px}}
+@keyframes fall{to{transform:translate(40px,100vh) rotate(360deg)}}
+@keyframes float{50%{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.flake{display:none}.reveal{opacity:1;translate:none}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap">
+</head>
+<body>
+<header>
+<h1>OUR CHINA JOURNEY 🇨🇳</h1>
+<p>12 Days • 5 Friends • One Adventure</p>
+<p><strong>1 – 12 January 2027</strong><br>Shanghai to Chengdu, Winter Journey</p>
+</header>
+<nav aria-label="Sections">
+<a href="#route">Route</a><a href="#days">Itinerary</a><a href="#stays">Stays</a><a href="#transport">Transport</a><a href="#checklist">Checklist</a><a href="#gallery">Gallery</a>
+</nav>
+<main>
+<section><div class="card note"><strong>Last updated: <span id="updated"></span></strong><br>This is a planning document, not a booking confirmation. Nothing here is confirmed as booked. Schedules, opening hours, weather and tickets can change. All times are China time (UTC+8), the same as Malaysia.</div></section>
+<section id="route"><h2>Route</h2><div class="card"><div class="route" id="routeList"></div><p>Route diagram only, not to scale. Day 9 goes through Chengdu before Li County / Bipenggou.</p></div></section>
+<section id="days"><h2>Day by day</h2><p><button id="toggle">Open / close all days</button></p><div id="dayList"></div></section>
+<section id="stays"><h2>Stays</h2><div class="grid" id="stayList"></div></section>
+<section id="transport"><h2>Transport</h2><div id="transportList"></div></section>
+<section id="checklist"><h2>Booking checklist and open questions</h2><div class="card"><p id="progress" aria-live="polite"></p><div id="checks"></div><p><small>Ticks are saved on your own phone or computer only. Friends do not see them.</small></p></div></section>
+<section id="gallery"><h2>Gallery</h2><div class="grid" id="photoList"></div></section>
+</main>
+<footer>Made for our China winter adventure • January 2027</footer>
+
+<script>
+/* ===== EDIT YOUR TRIP HERE ===== */
+const TRIP = {
+updated: "31 December 2026",
+route: ["Kuala Lumpur","Shanghai","Changsha","Zhangjiajie","Furong","Chongqing","Chengdu","Bipenggou","Chengdu","Kuala Lumpur"],
+days: [
+["Day 1 · Fri 1 Jan","Kuala Lumpur → Shanghai","Floral Hotel, Shanghai","Flight number and arrival time not provided. Times after landing depend on the flight.",[
+["Morning / afternoon","Fly KUL to Shanghai Pudong (PVG)"],["After landing","Immigration and baggage"],["After arrival","Didi to accommodation"],["15:30–16:30 (tentative)","Check in and rest"],["17:00–18:30 (tentative)","Explore Chuansha"],["19:00–20:00 (tentative)","Dinner (halal-friendly, verify)"],["Evening","Rest"]]],
+["Day 2 · Sat 2 Jan","Shanghai sightseeing","Floral Hotel, Shanghai","Confirm opening hours and ticketing.",[
+["07:30–08:30","Breakfast"],["09:00–11:00","Yu Garden 豫园 (proposed)"],["11:00–12:00","Old Shanghai streets"],["12:00–13:00","Lunch"],["13:30–15:30","Nanjing Road 南京路"],["16:00–18:00","The Bund 外滩"],["18:00–19:30","Evening skyline"],["19:30–20:30","Dinner"],["21:00","Return to hotel"]]],
+["Day 3 · Sun 3 Jan","Shanghai → Changsha (overnight)","Overnight train (planned 2nd-class sleeper)","The hotel is in Chuansha, on the far side of the city. Check travel time to Shanghai South and consider leaving earlier.",[
+["07:30–08:30","Breakfast"],["09:00–11:00","Free time"],["11:30–12:30","Lunch"],["13:00–15:00","Shopping"],["15:00–17:00","Collect belongings"],["17:00–18:00","Dinner"],["18:00–19:30","To Shanghai South station"],["20:44 (planned)","D381 to Changsha (to verify)"],["Overnight","Sleep on train"]]],
+["Day 4 · Mon 4 Jan","Changsha → Zhangjiajie","Gaosheng International Community","Verify T6190 times. A 09:30–11:30 slot and arrival station are not confirmed.",[
+["06:54 (planned)","Arrive Changsha"],["07:00–08:30","Breakfast / transfer"],["09:30–11:30 (planned)","T6190 to Zhangjiajie West"],["11:30–12:30","Arrive, go to accommodation"],["12:30–13:30","Check in / lunch"],["14:00–16:00","Rest, explore nearby"],["17:00–18:30","Dinner"],["19:00–20:00","Prepare for mountains"]]],
+["Day 5 · Tue 5 Jan","Zhangjiajie National Forest Park","Gaosheng International Community","Subject to weather, park access, tickets, cable car and shuttle hours.",[
+["06:30–07:30","Breakfast"],["07:30–08:30","To park entrance"],["08:30–12:00","Yuanjiajie / viewpoints"],["12:00–13:00","Lunch"],["13:00–15:30","Sightseeing"],["15:30–17:00","Return"],["18:00–19:00","Dinner"],["19:00–21:00","Rest"]]],
+["Day 6 · Wed 6 Jan","Zhangjiajie → Furong","Furong Ancient Town accommodation","Leaving at 12:00 for a 12:40 train is very tight. Leave earlier or take the later train.",[
+["07:30–08:30","Breakfast"],["08:30–10:00","Pack, check out"],["10:00–11:30","Free time / early lunch"],["12:00 (approx.)","To Zhangjiajie West station"],["12:40–13:03 (to verify)","Train to Furongzhen; a ~15:06 option was also discussed"],["After arrival","Check in"],["15:00–17:30 (approx.)","Explore Furong"],["17:30–19:00","Waterfall and streets"],["19:00–20:00","Dinner"],["20:00–21:00","Town at night"]]],
+["Day 7 · Thu 7 Jan","Furong / Longshan North → Chongqing","Mountain City · RuQing Homestay 山城·如卿民宿","RuQing Homestay for 7–9 Jan: check the booking includes tonight. The 12:07–13:33 train's origin is unknown.",[
+["07:00–08:00","Breakfast"],["08:00–09:30","Explore / pack"],["09:30–11:00","Check out, arrange transport"],["12:07–13:33 (to verify)","Train involving Longshan North"],["13:33–15:00","Wait at station (if connection confirmed)"],["15:20–18:22 (planned)","Longshan North → Chongqing North"],["After 18:22","To RuQing Homestay"],["Evening","Dinner and rest"]]],
+["Day 8 · Fri 8 Jan","Chongqing sightseeing","Mountain City · RuQing Homestay 山城·如卿民宿","Full homestay address not provided.",[
+["08:00–09:00","Breakfast"],["09:00–11:00","Liziba monorail viewing"],["11:00–12:00","Nearby streets"],["12:00–13:00","Lunch"],["13:30–15:00","Jiefangbei"],["15:00–17:00","Central Chongqing"],["17:00–19:00","Hongyadong 洪崖洞"],["19:00–20:00","Dinner"],["20:00–21:00","Return"]]],
+["Day 9 · Sat 9 Jan","Chongqing → Chengdu → Bipenggou","Bipeng Season Hotel","Arriving at 10:13 is too late for the 10:30 bus from Chadianzi. Take the earlier train or plan on 13:30. Hotel arrival time is not guaranteed.",[
+["04:15","Wake up"],["04:45","Didi to station"],["05:10–05:20","Arrive Chongqing North"],["06:18 (to verify)","Train to Chengdu; a 07:52 option was also discussed"],["After arrival","Transfer to correct bus station"],["10:30 or 13:30 (to verify)","Bus from Chadianzi to Li County (buy in China)"],["Afternoon","Continue to Bipenggou"],["17:00–18:00 (tentative)","Check in"],["18:00–19:00","Dinner"]]],
+["Day 10 · Sun 10 Jan","Bipenggou snow scenery","Bipeng Season Hotel","Depends on weather, roads, park access and tickets.",[
+["07:00–08:00","Breakfast"],["08:00–08:30","To scenic area"],["08:30–12:00","Bipenggou sightseeing"],["12:00–13:00","Lunch"],["13:00–15:30","Snow scenery"],["15:30–16:30","Return"],["17:00–18:00","Rest"],["18:00–19:00","Dinner"],["20:00","Prepare for return"]]],
+["Day 11 · Mon 11 Jan","Bipenggou → Chengdu","Chengdu accommodation","Return transport is not booked. Travel time is an estimate only.",[
+["07:00–08:00","Breakfast"],["08:00–09:00","Check out"],["09:00–12:00 (estimate)","To Chengdu"],["12:00–13:00","Lunch"],["13:00–14:00 (tentative)","Arrive"],["14:00–15:00 (tentative)","Check in"],["15:00–17:00","Chunxi Road"],["17:00–19:00","Taikoo Li"],["19:00–20:00","Dinner"],["20:00–21:00","Return"]]],
+["Day 12 · Tue 12 Jan","Chengdu → Kuala Lumpur","Check out (return flight)","Flight time, number and airport not provided. Chengdu has two airports, so check the ticket.",[
+["07:00–08:00 (if time allows)","Breakfast"],["Before flight","Check out, go to the correct airport"],["Airport","AirAsia check-in and immigration"],["Flight","Chengdu → Kuala Lumpur"]]]
+],
+stays: [
+["1–3 Jan","Shanghai","Floral Hotel, Shanghai Pudong New Area Mingyu Pavilion Theme Hotel","No. 8 Xijiazhai, Team 5, Huanglou, Chuansha Town, Pudong, Shanghai 201205","Confirm property name"],
+["4–6 Jan","Zhangjiajie","Gaosheng International Community","Building 10, 11th Floor, Guanliping, Yongding, Zhangjiajie 427300, Hunan","To verify"],
+["6–7 Jan","Furong","Furong accommodation (name not provided)","No. 331, Hepan Community, Furong Town, Yongshun, Xiangxi, Hunan","To verify"],
+["7–9 Jan","Chongqing","Mountain City · RuQing Homestay 山城·如卿民宿","Jiefangbei / Yuzhong. Full address not provided","Check booking covers 7–9 Jan"],
+
+["9–11 Jan","Bipenggou","Bipeng Season Hotel","Bipenggou, Li County","To verify"],
+["11–12 Jan","Chengdu","Name not provided","No. 96 Dongsheng Street, Hongxing Road 4th Section, Jinjiang, Chengdu 610021","To verify"]
+],
+transport: [
+["1 Jan","Flight: KUL / KLIA2 → PVG","Spring Airlines via Kiwi. Carry-on noted 7 kg; extra 20 kg considered. Flight number and times not provided."],
+["3–4 Jan","D381: Shanghai South → Changsha","20:44 → 06:54. About CNY 1,620–1,668.60 for five (earlier estimate)."],
+["4 Jan","T6190: Changsha → Zhangjiajie West","Exact times not provided."],
+["6 Jan","Train: Zhangjiajie West → Furongzhen","~12:40–13:03 or ~15:06. Train number not provided."],
+["7 Jan","Trains to Chongqing North","12:07–13:33 (origin unknown), then Longshan North 15:20 → 18:22."],
+["9 Jan","Train: Chongqing North → Chengdu","06:18 or 07:52. About 10:13 arrival noted for the later one."],
+["9 Jan","Bus: Chengdu → Li County (理县)",`To buy in China by app (Trip.com or Ctrip 携程, Bus section) or at the counter. Station: Chadianzi 茶店子客运站, not next to Chengdu East. Listed departures about 09:00, 10:30, 13:30, 15:30 (may change). About 3 hours, CNY 69–85 per person (earlier estimate). Bring passports. At Lixian, take a shared minibus or taxi to Bipenggou (about 20 km).<br><a href="https://www.trip.com/" target="_blank" rel="noopener">Trip.com</a> · <a href="https://www.chinabusguide.com/chengdu-to-lixian.html" target="_blank" rel="noopener">Timetable</a>`],
+["11 Jan","Return: Bipenggou → Chengdu","Not booked."],
+["12 Jan","AirAsia: Chengdu → Kuala Lumpur","Flight number, time and airport not provided."],
+["All trip","Didi / local transport","5 people: check vehicle size and luggage space."]
+],
+checks: ["Spring Airlines flight number, times and baggage","D381 tickets for all five","All other train tickets for all five","T6190 times and tickets","6 Jan train to Furongzhen","Full 7 Jan train sequence and origin","RuQing booking covers 7–9 Jan","Chongqing homestay address and check-in","Bipeng Season Hotel check-in and pickup","9 Jan Chongqing → Chengdu train and arrival time","Chengdu → Li County bus station, time, tickets","11 Jan transport back to Chengdu","Chengdu accommodation name and check-in","AirAsia flight number, airport and times","Check winter weather, opening hours and travel times","Klook eSIM","Alipay + Wise card set up and tested"],
+photos: [
+["Shanghai · Pudong skyline","Pudong_Shanghai_November_2017_panorama.jpg"],
+["Zhangjiajie · Sandstone peaks","1_zhangjiajie_huangshizhai_wulingyuan_panorama_2012.jpg"],
+["Furong · Ancient town","1_furong_panorama_2012.jpg"],
+["Chongqing · Hongyadong","202308_Hongya_Cave_at_night_from_Qiansimen_Bridge.jpg"],
+["Bipenggou · Mountain valley","毕棚沟.jpg"],
+["Chengdu · Chunxi Road","The_entrance_of_Chunxi_street_Chengdu.jpg"]
+]
+};
+
+/* ===== PAGE BUILDER (no need to edit) ===== */
+const $ = id => document.getElementById(id);
+const tag = (t,g) => `<span class="tag${g?' gap':''}">${t}</span>`;
+$("updated").textContent = TRIP.updated;
+$("routeList").innerHTML = TRIP.route.map(c=>`<span>${c}</span>`).join("→");
+$("dayList").innerHTML = TRIP.days.map(([d,city,stay,note,rows],i)=>`<details class="card"${i?"":" open"}><summary>${d}: ${city}</summary><p><strong>Stay:</strong> ${stay}</p><p class="note">${note}</p>${rows.map(([t,p])=>`<div class="row"><b>${t}</b><span>${p}</span></div>`).join("")}</details>`).join("");
+$("stayList").innerHTML = TRIP.stays.map(([d,c,n,a,s])=>`<div class="card">${tag(s,s==="GAP")}<h3>${d} · ${c}</h3><p><strong>${n}</strong><br>${a}</p></div>`).join("");
+$("transportList").innerHTML = TRIP.transport.map(([d,t,x])=>`<div class="card">${tag("To verify")}<h3>${d} · ${t}</h3><p>${x}</p></div>`).join("");
+const img = (f,w) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f)}?width=${w}`;
+$("photoList").innerHTML = TRIP.photos.map(([t,f])=>`<figure><img src="${img(f,960)}" alt="${t}" loading="lazy" onerror="this.remove()"><figcaption>${t}<a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f)}" target="_blank" rel="noopener">Photo credit</a></figcaption></figure>`).join("");
+document.querySelector("header").style.backgroundImage = `linear-gradient(180deg,#1e154866,#1e1548ee),url("${img(TRIP.photos[1][1],1920)}"),linear-gradient(160deg,#1e1548,#6c4cf1)`;
+
+let done = {};
+try { done = JSON.parse(localStorage.getItem("china2027")) || {}; } catch(e) {}
+$("checks").innerHTML = TRIP.checks.map(c=>`<label><input type="checkbox" value="${c}"${done[c]?" checked":""}><span>${c}</span></label>`).join("");
+const count = () => $("progress").textContent = `${document.querySelectorAll("#checks input:checked").length} of ${TRIP.checks.length} done`;
+$("checks").addEventListener("change",e=>{done[e.target.value]=e.target.checked;try{localStorage.setItem("china2027",JSON.stringify(done))}catch(x){}count()});
+count();
+$("toggle").onclick = () => { const all=[...document.querySelectorAll("details")]; const open=all.some(d=>!d.open); all.forEach(d=>d.open=open); };
+
+/* animations */
+const head = document.querySelector("header"), bg = document.createElement("div");
+bg.id = "bg"; bg.style.backgroundImage = head.style.backgroundImage; head.prepend(bg);
+for (let i=0;i<35;i++){
+  const f = document.createElement("span"); f.className="flake"; f.textContent="❄"; f.setAttribute("aria-hidden","true");
+  f.style.cssText = `left:${Math.random()*100}%;font-size:${8+Math.random()*14}px;opacity:${.3+Math.random()*.6};animation-duration:${6+Math.random()*9}s;animation-delay:-${Math.random()*12}s`;
+  head.append(f);
+}
+if ("IntersectionObserver" in window){
+  const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("show");io.unobserve(e.target)}}));
+  document.querySelectorAll("main .card, figure, section h2").forEach(el=>{el.classList.add("reveal");io.observe(el)});
+}
+</script>
+</body>
+</html>
