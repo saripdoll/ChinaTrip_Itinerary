@@ -87,15 +87,14 @@ details[open]>:not(summary){animation:rise .5s both}
 <p><strong>1 – 13 January 2027</strong><br>Shanghai to Chengdu, Winter Journey</p>
 </header>
 <nav aria-label="Sections">
-<a href="#route">Route</a><a href="#days">Itinerary</a><a href="#stays">Stays</a><a href="#transport">Transport</a><a href="#checklist">Checklist</a><a href="#gallery">Gallery</a>
+<a href="#route">Route</a><a href="#days">Itinerary</a><a href="#stays">Stays</a><a href="#transport">Transport</a><a href="#gallery">Gallery</a>
 </nav>
 <main>
-<section><div class="card note">Check times and bookings before you go. Schedules, opening hours, weather and tickets can change. All times are China time (UTC+8), the same as Malaysia.</div></section>
+<section><div class="card note">Schedules, opening hours, weather and tickets can change. All times are China time (UTC+8), the same as Malaysia.</div></section>
 <section id="route"><h2>Route</h2><div class="card"><div class="route" id="routeList"></div></div></section>
 <section id="days"><h2>Day by day</h2><p><button id="toggle">Open / close all days</button></p><div id="dayList"></div></section>
 <section id="stays"><h2>Stays</h2><div class="grid" id="stayList"></div></section>
 <section id="transport"><h2>Transport</h2><div id="transportList"></div></section>
-<section id="checklist"><h2>Booking checklist and open questions</h2><div class="card"><p id="progress" aria-live="polite"></p><div id="checks"></div><p><small>Ticks are saved on your own phone or computer only. Friends do not see them.</small></p></div></section>
 <section id="gallery"><h2>Gallery</h2><div class="grid" id="photoList"></div></section>
 </main>
 <footer>Made for our China winter adventure • January 2027<br><small>Photo sources: Wikimedia Commons <span id="credits"></span></small></footer>
@@ -105,39 +104,38 @@ details[open]>:not(summary){animation:rise .5s both}
 const TRIP = {
 route: ["Kuala Lumpur","Shanghai","Changsha","Zhangjiajie","Furong","Chongqing","Chengdu","Bipenggou","Chengdu","Kuala Lumpur"],
 days: [
-["Day 1 · Fri 1 Jan","Kuala Lumpur → Shanghai","Floral Hotel, Shanghai","Late arrival: tell the hotel you will check in after midnight.",[
-["17:55","Flight 9C6524 departs Kuala Lumpur"],["23:30","Arrive Shanghai Pudong (PVG)"],["After landing","Immigration and baggage"],["Around 00:30 (estimate)","Didi to hotel"],["On arrival","Check in and sleep"]]],
-["Day 2 · Sat 2 Jan","Shanghai sightseeing","Floral Hotel, Shanghai","Confirm opening hours and ticketing.",[
-["07:30–08:30","Breakfast"],["09:00–11:00","Yu Garden 豫园 (proposed)"],["11:00–12:00","Old Shanghai streets"],["12:00–13:00","Lunch"],["13:30–15:30","Nanjing Road 南京路"],["16:00–18:00","The Bund 外滩"],["18:00–19:30","Evening skyline"],["19:30–20:30","Dinner"],["21:00","Return to hotel"]]],
-["Day 3 · Sun 3 Jan","Shanghai → Changsha (overnight)","Overnight train (planned 2nd-class sleeper)","The hotel is in Chuansha, on the far side of the city. Check travel time to Shanghai South and consider leaving earlier.",[
+["Day 1 · Fri 1 Jan","Kuala Lumpur → Shanghai","Floral Hotel, Shanghai Pudong New Area Mingyu","Late arrival: tell the hotel you will check in after midnight.",[
+["17:55","Flight 9C6524 departs Kuala Lumpur"],["23:30","Arrive Shanghai Pudong (PVG)"],["After landing","Immigration and baggage"],["Around 00:30","Didi to hotel"],["On arrival","Check in and sleep"]]],
+["Day 2 · Sat 2 Jan","Shanghai sightseeing","Floral Hotel, Shanghai Pudong New Area Mingyu","",[
+["07:30–08:30","Breakfast"],["09:00–11:00","Yu Garden 豫园"],["11:00–12:00","Old Shanghai streets"],["12:00–13:00","Lunch"],["13:30–15:30","Nanjing Road 南京路"],["16:00–18:00","The Bund 外滩"],["18:00–19:30","Evening skyline"],["19:30–20:30","Dinner"],["21:00","Return to hotel"]]],
+["Day 3 · Sun 3 Jan","Shanghai → Changsha (overnight)","Overnight train (2nd-class sleeper)","",[
 ["07:30–08:30","Breakfast"],["09:00–11:00","Free time"],["11:30–12:30","Lunch"],["13:00–15:00","Shopping"],["15:00–17:00","Collect belongings"],["17:00–18:00","Dinner"],["18:00–19:30","To Shanghai South station"],["20:44","D381 sleeper to Changsha"],["Overnight","Sleep on train"]]],
-["Day 4 · Mon 4 Jan","Changsha → Zhangjiajie","Gaosheng International Community","Check the station and arrive early.",[
+["Day 4 · Mon 4 Jan","Changsha → Zhangjiajie","Puyue Boutique Inn","",[
 ["06:54","Arrive Changsha"],["07:00–08:30","Breakfast / transfer"],["09:30–11:30","T6190 to Zhangjiajie West"],["11:30–12:30","Arrive, go to accommodation"],["12:30–13:30","Check in / lunch"],["14:00–16:00","Rest, explore nearby"],["17:00–18:30","Dinner"],["19:00–20:00","Prepare for mountains"]]],
-["Day 5 · Tue 5 Jan","Zhangjiajie National Forest Park","Gaosheng International Community","Subject to weather, park access, tickets, cable car and shuttle hours.",[
+["Day 5 · Tue 5 Jan","Zhangjiajie National Forest Park","Puyue Boutique Inn","Subject to weather, park access, tickets, cable car and shuttle hours.",[
 ["06:30–07:30","Breakfast"],["07:30–08:30","To park entrance"],["08:30–12:00","Yuanjiajie / viewpoints"],["12:00–13:00","Lunch"],["13:00–15:30","Sightseeing"],["15:30–17:00","Return"],["18:00–19:00","Dinner"],["19:00–21:00","Rest"]]],
-["Day 6 · Wed 6 Jan","Zhangjiajie → Furong","Furong Ancient Town accommodation","Check the station and arrive early.",[
+["Day 6 · Wed 6 Jan","Zhangjiajie → Furong","Guixin Inn, Furong","",[
 ["07:30–08:30","Breakfast"],["08:30–10:00","Pack, check out"],["10:00–13:30","Free time / lunch"],["14:00","To Zhangjiajie West station"],["15:06–15:29","Train to Furongzhen"],["After arrival","Check in"],["16:30–19:00","Explore Furong, waterfall and streets"],["19:00–20:00","Dinner"],["20:00–21:00","Town at night"]]],
-["Day 7 · Thu 7 Jan","Furong → Zhangjiajie West → Longshan North → Chongqing","Mountain City · RuQing Homestay 山城·如卿民宿","Three trains today. Check the RuQing booking includes tonight.",[
+["Day 7 · Thu 7 Jan","Furong → Zhangjiajie West → Longshan North → Chongqing","Mountain City·RuQing Homestay (Jiefangbei Pedestrian Street, Hongyadong)","",[
 ["07:00–08:00","Breakfast"],["08:45","To Furongzhen station"],["09:56–10:21","Train to Zhangjiajie West"],["10:21–12:07","Wait / early lunch"],["12:07–12:53","Train to Longshan North"],["12:53–15:19","Wait at station"],["15:19–18:55","Train to Chongqing North"],["After 18:55","To RuQing Homestay"],["Evening","Dinner and rest"]]],
-["Day 8 · Fri 8 Jan","Chongqing sightseeing","Mountain City · RuQing Homestay 山城·如卿民宿","Full homestay address not provided.",[
+["Day 8 · Fri 8 Jan","Chongqing sightseeing","Mountain City·RuQing Homestay (Jiefangbei Pedestrian Street, Hongyadong)","",[
 ["08:00–09:00","Breakfast"],["09:00–11:00","Liziba monorail viewing"],["11:00–12:00","Nearby streets"],["12:00–13:00","Lunch"],["13:30–15:00","Jiefangbei"],["15:00–17:00","Central Chongqing"],["17:00–19:00","Hongyadong 洪崖洞"],["19:00–20:00","Dinner"],["20:00–21:00","Return"]]],
-["Day 9 · Sat 9 Jan","Chongqing → Chengdu → Bipenggou","Bipeng Season Hotel","Train arrives Chengdu East 09:14. Go straight to Chadianzi for the 10:30 bus; if missed, take the 13:30. Hotel arrival time is not guaranteed.",[
-["04:15","Wake up"],["04:45","Didi to station"],["05:10–05:20","Arrive Chongqing North"],["06:18–09:14","Train to Chengdu East"],["After arrival","Transfer to correct bus station"],["10:30 or 13:30 (to verify)","Bus from Chadianzi to Li County (buy in China)"],["Afternoon","Continue to Bipenggou"],["17:00–18:00 (tentative)","Check in"],["18:00–19:00","Dinner"]]],
+["Day 9 · Sat 9 Jan","Chongqing → Chengdu → Bipenggou","Bipeng Season Hotel","Train arrives Chengdu East 09:14. Go straight to Chadianzi for the 10:30 bus; if missed, take the 13:30.",[
+["04:15","Wake up"],["04:45","Didi to station"],["05:10–05:20","Arrive Chongqing North"],["06:18–09:14","Train to Chengdu East"],["After arrival","Transfer to correct bus station"],["10:30 or 13:30 (to verify)","Bus from Chadianzi to Li County (buy in China)"],["Afternoon","Continue to Bipenggou"],["17:00–18:00","Check in"],["18:00–19:00","Dinner"]]],
 ["Day 10 · Sun 10 Jan","Bipenggou snow scenery","Bipeng Season Hotel","Depends on weather, roads, park access and tickets.",[
 ["07:00–08:00","Breakfast"],["08:00–08:30","To scenic area"],["08:30–12:00","Bipenggou sightseeing"],["12:00–13:00","Lunch"],["13:00–15:30","Snow scenery"],["15:30–16:30","Return"],["17:00–18:00","Rest"],["18:00–19:00","Dinner"],["20:00","Prepare for return"]]],
-["Day 11 · Mon 11 Jan","Bipenggou → Chengdu","Chengdu accommodation","Return transport is not booked. Travel time is an estimate only.",[
-["07:00–08:00","Breakfast"],["08:00–09:00","Check out"],["09:00–12:00 (estimate)","To Chengdu"],["12:00–13:00","Lunch"],["13:00–14:00 (tentative)","Arrive"],["14:00–15:00 (tentative)","Check in"],["15:00–17:00","Chunxi Road"],["17:00–19:00","Taikoo Li"],["19:00–20:00","Dinner"],["20:00–21:00","Return"]]],
-["Day 12 · Tue 12 – Wed 13 Jan","Chengdu → Kuala Lumpur","Check out, night flight","Ask the hotel to keep your bags or give a late check-out. Check which Chengdu airport is on your ticket.",[
+["Day 11 · Mon 11 Jan","Bipenggou → Chengdu","Poshpacker · Chengdu Flipflop Hostel","",[
+["07:00–08:00","Breakfast"],["08:00–09:00","Check out"],["09:00–12:00 (to verify)","Bus to Chengdu"],["12:00–13:00","Lunch"],["13:00–14:00","Arrive"],["14:00–15:00","Check in"],["15:00–17:00","Chunxi Road"],["17:00–19:00","Taikoo Li"],["19:00–20:00","Dinner"],["20:00–21:00","Return"]]],
+["Day 12 · Tue 12 – Wed 13 Jan","Chengdu → Kuala Lumpur","Check out, night flight","Ask the hotel to keep your bags or give a late check-out.",[
 ["07:00–08:00","Breakfast"],["By check-out time","Check out, leave bags at hotel"],["Daytime","Free time in Chengdu"],["Around 20:00","Collect bags, go to airport"],["Around 23:55","Flight D7327 departs Chengdu"],["04:50 (13 Jan)","Arrive Kuala Lumpur"]]]
 ],
 stays: [
-["1–3 Jan","Shanghai","Floral Hotel, Shanghai Pudong New Area Mingyu Pavilion Theme Hotel","No. 8 Xijiazhai, Team 5, Huanglou, Chuansha Town, Pudong, Shanghai 201205","Confirm property name"],
-["4–6 Jan","Zhangjiajie","Gaosheng International Community","Building 10, 11th Floor, Guanliping, Yongding, Zhangjiajie 427300, Hunan","To verify"],
-["6–7 Jan","Furong","Furong accommodation (name not provided)","No. 331, Hepan Community, Furong Town, Yongshun, Xiangxi, Hunan","To verify"],
-["7–9 Jan","Chongqing","Mountain City · RuQing Homestay 山城·如卿民宿","Jiefangbei / Yuzhong. Full address not provided","Check booking covers 7–9 Jan"],
-
-["9–11 Jan","Bipenggou","Bipeng Season Hotel","Bipenggou, Li County","To verify"],
-["11–12 Jan","Chengdu","Name not provided","No. 96 Dongsheng Street, Hongxing Road 4th Section, Jinjiang, Chengdu 610021","To verify"]
+["1–3 Jan","Shanghai","Floral Hotel, Shanghai Pudong New Area Mingyu","No. 8 Xijiazhai, Team 5, Huanglou, Chuansha Town, Pudong, Shanghai 201205"],
+["4–6 Jan","Zhangjiajie","Puyue Boutique Inn","Building 10, 11th Floor, Guanliping, Yongding, Zhangjiajie 427300, Hunan"],
+["6–7 Jan","Furong","Guixin Inn","No. 331, Hepan Community, Furong Town, Yongshun, Xiangxi, Hunan"],
+["7–9 Jan","Chongqing","Mountain City·RuQing Homestay (Jiefangbei Pedestrian Street, Hongyadong)","Jiefangbei / Yuzhong, Chongqing"],
+["9–11 Jan","Bipenggou","Bipeng Season Hotel","Bipenggou, Li County"],
+["11–12 Jan","Chengdu","Poshpacker · Chengdu Flipflop Hostel","No. 96 Dongsheng Street, Hongxing Road 4th Section, Jinjiang, Chengdu 610021"]
 ],
 transport: [
 ["1 Jan","Flight 9C6524: KUL → Shanghai PVG","17:55 → 23:30. Spring Airlines, carry-on 7 kg."],
@@ -149,11 +147,10 @@ transport: [
 ["7 Jan","Train: Longshan North → Chongqing North","15:19 → 18:55",5],
 ["9 Jan","Train: Chongqing North → Chengdu East","06:18 → 09:14",5],
 ["9 Jan","Bus: Chengdu → Li County (理县)",`To buy in China by app (Trip.com or Ctrip 携程, Bus section) or at the counter. Station: Chadianzi 茶店子客运站, not next to Chengdu East. Listed departures about 09:00, 10:30, 13:30, 15:30 (may change). About 3 hours, Bring passports. At Lixian, take a shared minibus or taxi to Bipenggou (about 20 km).<br><a href="https://www.trip.com/" target="_blank" rel="noopener">Trip.com</a> · <a href="https://www.chinabusguide.com/chengdu-to-lixian.html" target="_blank" rel="noopener">Timetable</a>`],
-["11 Jan","Return: Bipenggou → Chengdu","Not booked."],
-["12 Jan","Flight D7327: Chengdu → Kuala Lumpur","About 23:55 (12 Jan) → 04:50 (13 Jan). AirAsia. Check the airport on your ticket."],
+["11 Jan","Bus: Bipenggou → Chengdu","Morning of 11 January."],
+["12 Jan","Flight D7327: Chengdu → Kuala Lumpur","About 23:55 (12 Jan) → 04:50 (13 Jan). AirAsia."],
 ["All trip","Didi / local transport","5 people: check vehicle size and luggage space."]
 ],
-checks: ["D381: 5th ticket (3 Jan)","RuQing booking covers 7–9 Jan","Chongqing homestay address and check-in","Bipeng Season Hotel check-in and pickup","Chengdu → Li County bus station, time, tickets","11 Jan transport back to Chengdu","Chengdu accommodation name and check-in","D7327 departure airport","Check winter weather, opening hours and travel times","Klook eSIM","Alipay + Wise card set up and tested"],
 photos: [
 ["Shanghai · Pudong skyline","Pudong_Shanghai_November_2017_panorama.jpg"],
 ["Zhangjiajie · Sandstone peaks","1_zhangjiajie_huangshizhai_wulingyuan_panorama_2012.jpg"],
@@ -168,20 +165,14 @@ photos: [
 const $ = id => document.getElementById(id);
 const tag = (t,g) => `<span class="tag${g?' gap':''}">${t}</span>`;
 $("routeList").innerHTML = TRIP.route.map(c=>`<span>${c}</span>`).join("→");
-$("dayList").innerHTML = TRIP.days.map(([d,city,stay,note,rows],i)=>`<details class="card"${i?"":" open"}><summary>${d}: ${city}</summary><p><strong>Stay:</strong> ${stay}</p><p class="note">${note}</p>${rows.map(([t,p])=>`<div class="row"><b>${t}</b><span>${p}</span></div>`).join("")}</details>`).join("");
-$("stayList").innerHTML = TRIP.stays.map(([d,c,n,a,s])=>`<div class="card">${tag(s,s==="GAP")}<h3>${d} · ${c}</h3><p><strong>${n}</strong><br>${a}</p></div>`).join("");
-$("transportList").innerHTML = TRIP.transport.map(([d,t,x,p])=>`<div class="card">${p?"":tag("To verify")}<h3>${d} · ${t}</h3><p>${x}</p></div>`).join("");
+$("dayList").innerHTML = TRIP.days.map(([d,city,stay,note,rows],i)=>`<details class="card"${i?"":" open"}><summary>${d}: ${city}</summary><p><strong>Stay:</strong> ${stay}</p>${note?`<p class="note">${note}</p>`:""}${rows.map(([t,p])=>`<div class="row"><b>${t}</b><span>${p}</span></div>`).join("")}</details>`).join("");
+$("stayList").innerHTML = TRIP.stays.map(([d,c,n,a])=>`<div class="card"><h3>${d} · ${c}</h3><p><strong>${n}</strong><br>${a}</p></div>`).join("");
+$("transportList").innerHTML = TRIP.transport.map(([d,t,x,p])=>`<div class="card">${t.startsWith("Bus")?tag("To verify"):""}<h3>${d} · ${t}</h3><p>${x}</p></div>`).join("");
 const img = (f,w) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f)}?width=${w}`;
 $("photoList").innerHTML = TRIP.photos.map(([t,f])=>`<figure><img src="${img(f,960)}" alt="${t}" loading="lazy" onerror="this.remove()"><figcaption>${t}</figcaption></figure>`).join("");
 $("credits").innerHTML = TRIP.photos.map(([t,f],i)=>`<a style="color:#cfe4f5" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f)}" target="_blank" rel="noopener">${i+1}</a>`).join(" ");
 document.querySelector("header").style.backgroundImage = `linear-gradient(180deg,#1e154866,#1e1548ee),url("${img(TRIP.photos[1][1],1920)}"),linear-gradient(160deg,#1e1548,#6c4cf1)`;
 
-let done = {};
-try { done = JSON.parse(localStorage.getItem("china2027")) || {}; } catch(e) {}
-$("checks").innerHTML = TRIP.checks.map(c=>`<label><input type="checkbox" value="${c}"${done[c]?" checked":""}><span>${c}</span></label>`).join("");
-const count = () => $("progress").textContent = `${document.querySelectorAll("#checks input:checked").length} of ${TRIP.checks.length} done`;
-$("checks").addEventListener("change",e=>{done[e.target.value]=e.target.checked;try{localStorage.setItem("china2027",JSON.stringify(done))}catch(x){}count()});
-count();
 $("toggle").onclick = () => { const all=[...document.querySelectorAll("details")]; const open=all.some(d=>!d.open); all.forEach(d=>d.open=open); };
 
 /* animations */
